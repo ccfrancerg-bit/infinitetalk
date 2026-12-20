@@ -14,6 +14,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY scripts/setup-prod.sh /workspace/scripts/setup-prod.sh
+COPY scripts/patches /workspace/scripts/patches
 RUN chmod +x /workspace/scripts/setup-prod.sh \
     && IT_ENV_ONLY=1 /workspace/scripts/setup-prod.sh
 
