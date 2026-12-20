@@ -31,7 +31,7 @@ WORKDIR /workspace
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        git ffmpeg aria2 wget curl \
+        git ffmpeg aria2 wget curl build-essential python3-dev \
         libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 \
     && rm -rf /var/lib/apt/lists/*
 

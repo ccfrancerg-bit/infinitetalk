@@ -391,7 +391,7 @@ def process_job(mid: str, job: dict) -> None:
     started = time.monotonic()
     error: str | None = None
     video_duration_ms: int | None = None
-    job_dir = JOBS_ROOT / re.sub(r"[^A-Za-z0-9_.-]+", "_", job_id)[:80] + f"-{uuid.uuid4().hex[:6]}"
+    job_dir = JOBS_ROOT / (re.sub(r"[^A-Za-z0-9_.-]+", "_", job_id)[:80] + f"-{uuid.uuid4().hex[:6]}")
     try:
         LOG(f"travail {job_id} : téléchargement image/audio")
         job_dir.mkdir(parents=True, exist_ok=True)
