@@ -111,9 +111,11 @@ ensure_sageattention() {
   (
     cd "${sage_dir}"
     TORCH_CUDA_ARCH_LIST="12.0" \
-    MAX_JOBS="${MAX_JOBS:-$(nproc)}" \
+    MAX_JOBS="${MAX_JOBS:-2}" \
     "${PYTHON}" -m pip install --no-build-isolation --no-deps .
   )
+  # Nettoyage des objets de compilation : allège l'image finale.
+  rm -rf "${sage_dir}/build" "${sage_dir}"/*.egg-info
 }
 
 ensure_huggingface_hub() {
