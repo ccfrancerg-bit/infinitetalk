@@ -479,12 +479,11 @@ def find_output_file(entry: dict, prefix: str) -> Path | None:
 def start_ws_progress(client_id: str, state: dict, stop: threading.Event) -> None:
     try:
         import aiohttp  # type: ignore
+        import asyncio
     except Exception:
         return
 
     async def runner():
-        import asyncio
-
         try:
             async with aiohttp.ClientSession() as session:
                 async with session.ws_connect(f"{WS_URL}/ws?clientId={client_id}", heartbeat=30) as ws:
