@@ -37,7 +37,9 @@ RUN apt-get update \
 
 COPY --from=build /workspace /workspace
 COPY scripts/boot.sh /workspace/scripts/boot.sh
-RUN chmod +x /workspace/scripts/boot.sh
+COPY scripts/worker.py /workspace/scripts/worker.py
+COPY scripts/generate.py /workspace/scripts/generate.py
+RUN chmod +x /workspace/scripts/boot.sh /workspace/scripts/worker.py /workspace/scripts/generate.py
 
 # Test au build : si cv2 manque (ou une lib système), le build échoue.
 RUN /workspace/venv/bin/python -c "import cv2; print('cv2 import OK')"

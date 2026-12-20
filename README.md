@@ -21,8 +21,16 @@ Aucun secret n'est présent dans ce dépôt : les clés et jetons passent unique
   authentifié par `HF_TOKEN`, vérifie les tailles plancher et l'absence de `.aria2`, puis démarre
   ComfyUI sur `127.0.0.1:8188` (jamais exposé).
 - `scripts/boot.sh` : point d'entrée. Sert uniquement `/workspace/logs` en HTTP sur le port `8189`,
-  lance `setup-prod.sh`, vérifie ComfyUI, puis boucle sur le worker Python (`/workspace/worker.py`,
-  ajouté au prompt suivant). Si ComfyUI ne démarre pas, demande l'arrêt de la machine.
+  lance `setup-prod.sh`, vérifie ComfyUI, puis boucle sur `scripts/worker.py`. Si ComfyUI ne
+  démarre pas, demande l'arrêt de la machine.
+- `scripts/worker.py` : boucle `/claim`, téléchargement image/audio, `generate.py`, dépôt PUT curl
+  avec rejeu (4 essais / 960 s max ; jamais sur refus net), progression toutes les 45 s, `/free`
+  après chaque travail, `/complete`, arrêt après `IDLE_EXIT_SECONDS` sans travail.
+- `scripts/generate.py` : graphe ComfyUI InfiniteTalk Single (Wan 2.1 I2V fp8 + LoRA lightx2v +
+  InfiniteTalk Single, steps 4, euler, shift 3, audio_scale 1.0, blockswap 10/20, colormatch mkl,
+  attention sageattn sur Blackwell sinon sdpa, jamais SageAttention 3 ni torch.compile), fenêtres
+  81 + 72k à 25 i/s, audio complété de silence, RIFE x2 si la mémoire libre couvre 3 x les images
+  (marge 1,6), rejeu sans RIFE en cas d'échec d'interpolation.
 - `.github/workflows/build-image.yml` : construit et pousse
   `ghcr.io/[compte]/infinitetalk-comfy:latest` quand `Dockerfile` ou `scripts/setup-prod.sh` change.
 
