@@ -587,7 +587,7 @@ def generate(args: argparse.Namespace) -> int:
     work_dir.mkdir(parents=True, exist_ok=True)
     COMFY_INPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    job_tag = re.sub(r"[^A-Za-z0-9_-]+", "_", args.output.stem)[:40] or uuid.uuid4().hex[:8]
+    job_tag = re.sub(r"[^A-Za-z0-9_-]+", "_", Path(args.output).stem)[:40] or uuid.uuid4().hex[:8]
     img_name = f"it_{job_tag}_{uuid.uuid4().hex[:6]}{Path(args.image).suffix or '.png'}"
     audio_name = f"it_{job_tag}_{uuid.uuid4().hex[:6]}.wav"
     padded_audio = work_dir / audio_name
