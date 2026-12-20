@@ -133,9 +133,31 @@ PY
   "${PIP}" install --upgrade "huggingface_hub[cli,hf_xet]>=0.32"
 }
 
+
+ensure_transformers_v4() {
+  if "${PYTHON}" - <<'PY' >/dev/null 2>&1
+from importlib.metadata import version
+from packaging.version import Version
+v = Version(version("transformers"))
+assert Version("4.50.3") <= v < Version("5")
+PY
+  then
+    log "transformers v4 compatible MultiTalk déjà installé"
+    return 0
+  fi
+  log "Installation de transformers >= 4.50.3, < 5 (hidden_states MultiTalk, transformers v5 cassé)"
+  "${PIP}" install --upgrade "transformers>=4.50.3,<5"
+}
+
 verifier_imports_build() {
   "${PYTHON}" -c "import sageattention; print('sageattention OK')"
   "${PYTHON}" -c "import hf_xet; print('hf_xet OK')"
+  "${PYTHON}" - <<'PY'
+from importlib.metadata import version
+from packaging.version import Version
+assert Version("4.50.3") <= Version(version("transformers")) < Version("5"), version("transformers")
+print("transformers v4 OK")
+PY
 }
 
 # Un fichier est présent seulement sans .aria2 à côté ET au-dessus du plancher.
@@ -289,6 +311,7 @@ ensure_comfyui
 ensure_nodes
 ensure_sageattention
 ensure_huggingface_hub
+ensure_transformers_v4
 verifier_imports_build
 
 if [ "${IT_ENV_ONLY}" = "1" ]; then
