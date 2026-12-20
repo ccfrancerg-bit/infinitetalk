@@ -1,0 +1,15 @@
+.git
+.github
+models
+logs
+outputs
+*.safetensors
+*.mp4
+*.mp3
+*.wav
+.env
+.env.*
+*.log
+node_modules
+__pycache__
+*.pyc
